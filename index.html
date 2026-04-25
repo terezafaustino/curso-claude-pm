@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ArenaCash — Primeira Aplicação</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ── Top Nav ──────────────────────────────────────────────── -->
+  <nav class="web-nav">
+    <a class="web-nav-brand" href="#">
+      <span class="brand-a">A</span>
+      <span class="brand-name">arenacash</span>
+    </a>
+    <ul class="web-nav-links">
+      <li><a href="#">Home</a></li>
+      <li><a href="#" class="active">Investir</a></li>
+      <li><a href="#">Carteira</a></li>
+      <li><a href="#">Extrato</a></li>
+    </ul>
+    <div class="web-nav-actions">
+      <button class="nav-btn-ghost">Tereza F.</button>
+      <button class="nav-btn-primary" id="navDeposit">+ Depositar</button>
+    </div>
+  </nav>
+
+  <!-- ── Progress bar ─────────────────────────────────────────── -->
+  <div class="progress-bar">
+    <div class="progress-fill" id="progressFill" style="width:33%"></div>
+  </div>
+
+  <!-- ── Main content ─────────────────────────────────────────── -->
+  <div class="content-area">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <p class="sidebar-title">Fluxo de ativação</p>
+
+      <div class="flow-steps">
+        <div class="flow-step active" id="step1">
+          <div class="step-dot">1</div>
+          <div class="step-text">
+            <div class="step-label">Depositar</div>
+            <div class="step-desc">Adicione saldo via PIX ou TED</div>
+            <span class="bug-tag">
+              <svg xmlns="http://www.w3.org/2000/svg" width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              Bug T1001 · Android 14
+            </span>
+          </div>
+        </div>
+        <div class="flow-step" id="step2">
+          <div class="step-dot">2</div>
+          <div class="step-text">
+            <div class="step-label">Escolher produto</div>
+            <div class="step-desc">CDB, LCI, Tesouro e mais</div>
+            <span class="bug-tag">
+              <svg xmlns="http://www.w3.org/2000/svg" width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              Bug T1004 · Erro ao Investir
+            </span>
+          </div>
+        </div>
+        <div class="flow-step" id="step3">
+          <div class="step-dot">3</div>
+          <div class="step-text">
+            <div class="step-label">Confirmar via SMS</div>
+            <div class="step-desc">Código de segurança obrigatório</div>
+            <span class="bug-tag">
+              <svg xmlns="http://www.w3.org/2000/svg" width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              Bug T1011 · SMS TIM
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-initiative">
+        <div class="initiative-label">Iniciativa Q2</div>
+        <div class="initiative-name">Cirurgia de Bugs: Ativação de Volta ao Trilho</div>
+        <div class="initiative-meta">Squad Ativação · 1 sprint</div>
+        <div class="initiative-stat">
+          <div class="stat-item">
+            <div class="stat-value">−13pp</div>
+            <div class="stat-label">queda na ativação</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value">22%</div>
+            <div class="stat-label">taxa atual Q1</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Screen container -->
+    <div class="screen-container">
+
+      <!-- ══════════════════════════════════════════
+           TELA 1 — DEPOSITAR
+      ══════════════════════════════════════════ -->
+      <div class="screen active" id="screen1">
+        <div class="screen-header">
+          <button class="back-btn" id="back1" title="Voltar">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+          <div class="screen-header-text">
+            <h2>Depositar</h2>
+            <div class="step-indicator">Passo 1 de 3</div>
+          </div>
+        </div>
+
+        <div class="screen-body">
+
+          <!-- Big value display -->
+          <div class="value-display">
+            <div class="vd-label">Quanto você quer depositar?</div>
+            <div class="vd-amount">
+              <span class="currency">R$</span><span id="depositValue">500,00</span>
+            </div>
+            <p class="field-error" id="amountError"></p>
+          </div>
+
+          <!-- Quick chips -->
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <span class="sec-label">Sugestões rápidas</span>
+            <div class="chips" id="chipGroup">
+              <span class="chip" data-raw="100"   data-fmt="100,00">R$ 100</span>
+              <span class="chip active" data-raw="500"   data-fmt="500,00">R$ 500</span>
+              <span class="chip" data-raw="1000"  data-fmt="1.000,00">R$ 1.000</span>
+              <span class="chip" data-raw="5000"  data-fmt="5.000,00">R$ 5.000</span>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <!-- Bank selection -->
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <span class="sec-label">Via onde você vai depositar?</span>
+            <div class="bank-list" id="bankList">
+
+              <div class="bank-item active" data-bank="PIX">
+                <div class="bank-logo" style="background:#32BCAD;">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 5.5 7 7-7 7"/><path d="m12.5 5.5 7 7-7 7"/></svg>
+                </div>
+                <div class="bank-info">
+                  <div class="bank-name">PIX</div>
+                  <div class="bank-sub">Chave CPF cadastrada</div>
+                </div>
+                <div class="bank-time">Instantâneo</div>
+                <div class="radio"></div>
+              </div>
+
+              <div class="bank-item" data-bank="Itaú">
+                <div class="bank-logo" style="background:#EC7000;">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                </div>
+                <div class="bank-info">
+                  <div class="bank-name">TED — Itaú</div>
+                  <div class="bank-sub">Ag. 1234 · Conta 56789-0</div>
+                </div>
+                <div class="bank-time">Até 1h útil</div>
+                <div class="radio"></div>
+              </div>
+
+              <div class="bank-item" data-bank="Nubank">
+                <div class="bank-logo" style="background:#8A05BE;">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                </div>
+                <div class="bank-info">
+                  <div class="bank-name">TED — Nubank</div>
+                  <div class="bank-sub">Ag. 0001 · Conta 12345-6</div>
+                </div>
+                <div class="bank-time">Até 1h útil</div>
+                <div class="radio"></div>
+              </div>
+
+            </div>
+            <p class="field-error" id="bankError"></p>
+          </div>
+
+          <div class="info-card" id="depositInfoCard">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            <p>Via PIX, o saldo cai na sua conta ArenaCash em segundos — disponível para investir na hora.</p>
+          </div>
+
+          <div class="btn-group">
+            <button class="btn-primary" id="btnContinue1">Continuar</button>
+          </div>
+
+        </div>
+      </div>
+
+
+      <!-- ══════════════════════════════════════════
+           TELA 2 — ESCOLHER INVESTIMENTO
+      ══════════════════════════════════════════ -->
+      <div class="screen" id="screen2">
+        <div class="screen-header">
+          <button class="back-btn" id="back2">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+          <div class="screen-header-text">
+            <h2>Onde investir?</h2>
+            <div class="step-indicator">Passo 2 de 3</div>
+          </div>
+        </div>
+
+        <div class="screen-body">
+
+          <div class="balance-bar">
+            <div>
+              <div class="bal-label">Disponível para investir</div>
+              <div class="bal-value">R$ <span id="balanceDisplay">500,00</span></div>
+            </div>
+            <span class="badge badge-green">Depositado</span>
+          </div>
+
+          <div class="filter-tabs" id="filterTabs">
+            <button class="filter-tab active">Todos</button>
+            <button class="filter-tab">Renda Fixa</button>
+            <button class="filter-tab">Tesouro</button>
+            <button class="filter-tab">Ações</button>
+            <button class="filter-tab">Cripto</button>
+          </div>
+
+          <div class="inv-list" id="invList">
+
+            <!-- CDB -->
+            <div class="inv-card featured"
+                 data-name="CDB Banco Inter"
+                 data-rate="14,2%"
+                 data-category="Renda Fixa"
+                 data-min="100">
+              <div style="margin-bottom:8px;">
+                <span class="badge badge-red">Recomendado para você</span>
+              </div>
+              <div class="inv-card-top">
+                <div>
+                  <div class="inv-name">CDB</div>
+                  <div class="inv-issuer">Banco Inter · Renda Fixa</div>
+                </div>
+                <div>
+                  <div class="inv-rate">14,2%</div>
+                  <div class="inv-rate-label">a.a.</div>
+                </div>
+              </div>
+              <div class="inv-meta">
+                <div class="inv-meta-item"><div class="ml">Mínimo</div><div class="mv">R$ 100</div></div>
+                <div class="inv-meta-item"><div class="ml">Vencimento</div><div class="mv">2 anos</div></div>
+                <div class="inv-meta-item"><div class="ml">Garantia</div><div class="mv">FGC</div></div>
+              </div>
+              <div class="inv-footer">
+                <span class="badge badge-green">Baixo risco</span>
+                <button class="btn-tertiary">Investir →</button>
+              </div>
+            </div>
+
+            <!-- LCI -->
+            <div class="inv-card"
+                 data-name="LCI Banco BTG"
+                 data-rate="12,8%"
+                 data-category="Renda Fixa"
+                 data-min="500">
+              <div class="inv-card-top">
+                <div>
+                  <div class="inv-name">LCI</div>
+                  <div class="inv-issuer">Banco BTG · Renda Fixa</div>
+                </div>
+                <div>
+                  <div class="inv-rate">12,8%</div>
+                  <div class="inv-rate-label">a.a.</div>
+                </div>
+              </div>
+              <div class="inv-meta">
+                <div class="inv-meta-item"><div class="ml">Mínimo</div><div class="mv">R$ 500</div></div>
+                <div class="inv-meta-item"><div class="ml">Vencimento</div><div class="mv">1 ano</div></div>
+                <div class="inv-meta-item"><div class="ml">Garantia</div><div class="mv">FGC</div></div>
+              </div>
+              <div class="inv-footer">
+                <span class="badge badge-green">Isento IR</span>
+                <button class="btn-tertiary">Investir →</button>
+              </div>
+            </div>
+
+            <!-- Tesouro IPCA+ -->
+            <div class="inv-card"
+                 data-name="Tesouro IPCA+ 2035"
+                 data-rate="IPCA + 6,1%"
+                 data-category="Tesouro"
+                 data-min="35">
+              <div class="inv-card-top">
+                <div>
+                  <div class="inv-name">Tesouro IPCA+</div>
+                  <div class="inv-issuer">Tesouro Nacional</div>
+                </div>
+                <div>
+                  <div class="inv-rate" style="font-size:16px;padding-top:4px;">IPCA +6,1%</div>
+                  <div class="inv-rate-label">a.a.</div>
+                </div>
+              </div>
+              <div class="inv-meta">
+                <div class="inv-meta-item"><div class="ml">Mínimo</div><div class="mv">R$ 35</div></div>
+                <div class="inv-meta-item"><div class="ml">Vencimento</div><div class="mv">2035</div></div>
+                <div class="inv-meta-item"><div class="ml">Garantia</div><div class="mv">Governo</div></div>
+              </div>
+              <div class="inv-footer">
+                <span class="badge badge-neutral">Protege da inflação</span>
+                <button class="btn-tertiary">Investir →</button>
+              </div>
+            </div>
+
+            <!-- Ações (category only) -->
+            <div class="inv-card"
+                 data-name="BOVA11 ETF"
+                 data-rate="Variável"
+                 data-category="Ações"
+                 data-min="50">
+              <div class="inv-card-top">
+                <div>
+                  <div class="inv-name">BOVA11</div>
+                  <div class="inv-issuer">ETF Ibovespa · Renda Variável</div>
+                </div>
+                <div>
+                  <div class="inv-rate" style="color:var(--n700);font-size:16px;padding-top:4px;">Variável</div>
+                  <div class="inv-rate-label">a.a.</div>
+                </div>
+              </div>
+              <div class="inv-meta">
+                <div class="inv-meta-item"><div class="ml">Mínimo</div><div class="mv">R$ 50</div></div>
+                <div class="inv-meta-item"><div class="ml">Liquidez</div><div class="mv">D+2</div></div>
+                <div class="inv-meta-item"><div class="ml">Risco</div><div class="mv">Alto</div></div>
+              </div>
+              <div class="inv-footer">
+                <span class="badge badge-neutral">Renda variável</span>
+                <button class="btn-tertiary">Investir →</button>
+              </div>
+            </div>
+
+          </div><!-- /inv-list -->
+
+        </div>
+      </div>
+
+
+      <!-- ══════════════════════════════════════════
+           TELA 3 — CONFIRMAÇÃO SMS
+      ══════════════════════════════════════════ -->
+      <div class="screen" id="screen3">
+        <div class="screen-header">
+          <button class="back-btn" id="back3">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+          <div class="screen-header-text">
+            <h2>Confirmar aplicação</h2>
+            <div class="step-indicator">Passo 3 de 3</div>
+          </div>
+        </div>
+
+        <div class="screen-body">
+
+          <div class="sms-hero">
+            <div class="sms-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </div>
+            <h2>Código enviado por SMS</h2>
+            <p>
+              Enviamos um código de 6 dígitos para<br/>
+              <strong>(11) ••••• 7823</strong>.<br/>
+              Válido por <strong>5 minutos</strong>.
+            </p>
+          </div>
+
+          <!-- OTP -->
+          <div class="otp-row" id="otpRow">
+            <div class="otp-digit" id="d0"></div>
+            <div class="otp-digit" id="d1"></div>
+            <div class="otp-digit" id="d2"></div>
+            <div class="otp-digit" id="d3"></div>
+            <div class="otp-digit" id="d4"></div>
+            <div class="otp-digit" id="d5"></div>
+          </div>
+          <input type="tel" id="otpInput" maxlength="6" inputmode="numeric" pattern="[0-9]*"
+            style="position:absolute;opacity:0;width:1px;height:1px;pointer-events:none;" />
+
+          <p class="field-error" id="otpError" style="text-align:center;"></p>
+
+          <div style="text-align:center;">
+            <button class="btn-tertiary" id="btnFocusOTP" style="font-size:13px;color:var(--n500);font-weight:500;">
+              Toque aqui para digitar o código
+            </button>
+          </div>
+
+          <!-- Demo controls -->
+          <div style="display:flex;flex-direction:column;gap:6px;align-items:center;">
+            <span style="font-size:11px;color:var(--n300);letter-spacing:0.1em;text-transform:uppercase;">Demo — simular digitação</span>
+            <div style="display:flex;gap:8px;">
+              <button class="btn-secondary" id="btnTypeDemo" style="width:auto;padding:8px 16px;font-size:13px;">Digite 482951</button>
+              <button class="btn-secondary" id="btnClearOTP"  style="width:auto;padding:8px 16px;font-size:13px;">Limpar</button>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <!-- Resumo da aplicação -->
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <span class="sec-label">Resumo da aplicação</span>
+            <div class="summary-card">
+              <div class="summary-row">
+                <span class="sl">Produto</span>
+                <span class="sv" id="summaryProduct">CDB Banco Inter</span>
+              </div>
+              <div class="s-divider"></div>
+              <div class="summary-row">
+                <span class="sl">Valor aplicado</span>
+                <span class="sv">R$ <span id="summaryValue">500,00</span></span>
+              </div>
+              <div class="summary-row">
+                <span class="sl">Rentabilidade</span>
+                <span class="sv positive" id="summaryRate">14,2% a.a.</span>
+              </div>
+              <div class="summary-row">
+                <span class="sl">Vencimento</span>
+                <span class="sv">abr. 2028</span>
+              </div>
+              <div class="s-divider"></div>
+              <div class="summary-row">
+                <span class="sl">Estimativa no vencimento</span>
+                <span class="sv positive" id="estimateFinal">R$ 649,80</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="resend-area">
+            <p class="timer-txt">Reenviar código em <span id="timerDisplay">02:30</span></p>
+            <button id="resendBtn" class="btn-tertiary"
+              style="opacity:0.35;cursor:default;font-size:13px;" disabled>
+              Reenviar SMS
+            </button>
+          </div>
+
+          <div class="btn-group">
+            <button class="btn-primary" id="confirmBtn">Confirmar aplicação</button>
+            <button class="btn-secondary" id="btnSMSHelp">Não recebi o SMS</button>
+          </div>
+
+        </div>
+      </div>
+
+
+      <!-- ══════════════════════════════════════════
+           TELA 4 — SUCESSO
+      ══════════════════════════════════════════ -->
+      <div class="screen" id="screen4">
+        <div class="screen-body">
+          <div class="success-screen">
+
+            <div class="confetti-row">
+              <div class="confetti-dot" style="background:var(--red);animation-delay:0ms"></div>
+              <div class="confetti-dot" style="background:var(--success);animation-delay:60ms"></div>
+              <div class="confetti-dot" style="background:#FFB800;animation-delay:120ms"></div>
+              <div class="confetti-dot" style="background:var(--red);animation-delay:180ms"></div>
+              <div class="confetti-dot" style="background:var(--success);animation-delay:240ms"></div>
+            </div>
+
+            <div class="success-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </div>
+
+            <div>
+              <div class="success-value">R$ <span id="successValue">500,00</span></div>
+              <p style="font-size:13px;color:var(--n500);margin-top:4px;">investidos com sucesso</p>
+            </div>
+
+            <h2>Primeira aplicação feita!</h2>
+            <p>Seu dinheiro já está rendendo na ArenaCash. Você pode acompanhar o desempenho na sua carteira.</p>
+
+            <div class="summary-card" style="width:100%;text-align:left;">
+              <div class="summary-row">
+                <span class="sl">Produto</span>
+                <span class="sv" id="successProduct">CDB Banco Inter</span>
+              </div>
+              <div class="s-divider"></div>
+              <div class="summary-row">
+                <span class="sl">Estimativa no vencimento</span>
+                <span class="sv positive" id="successFinal">R$ 649,80</span>
+              </div>
+              <div class="summary-row">
+                <span class="sl">Rendimento estimado</span>
+                <span class="sv positive" id="successGain">+R$ 149,80 (+29,9%)</span>
+              </div>
+            </div>
+
+            <div class="btn-group" style="width:100%;">
+              <button class="btn-primary"   id="btnViewPortfolio">Ver minha carteira</button>
+              <button class="btn-secondary" id="btnNewInvestment">Fazer outra aplicação</button>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /screen-container -->
+  </div><!-- /content-area -->
+
+  <!-- ── PA footer ─────────────────────────────────────────────── -->
+  <div class="pa-strip">
+    <div class="pa-logo">
+      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FF494C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      <span class="pa-logo-txt"><span class="p">PRODUCT&nbsp;</span><span class="a">ARENA</span></span>
+    </div>
+  </div>
+
+</div><!-- /app -->
+
+
+<!-- ── Modal: Não recebi o SMS ────────────────────────────────── -->
+<div class="modal-backdrop" id="smsHelpModal" role="dialog" aria-modal="true" aria-labelledby="smsModalTitle">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="smsModalTitle">Não recebeu o código?</h3>
+      <button class="modal-close" aria-label="Fechar">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <p class="modal-desc">Algumas operadoras podem atrasar o envio. Escolha uma alternativa:</p>
+
+      <div class="modal-option" id="btnEmailResend">
+        <div class="modal-option-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        </div>
+        <div class="modal-option-text">
+          <div class="modal-option-title">Receber por e-mail</div>
+          <div class="modal-option-sub">te***@email.com</div>
+        </div>
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
+      </div>
+
+      <div class="modal-option" id="btnFixNumber">
+        <div class="modal-option-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.09h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </div>
+        <div class="modal-option-text">
+          <div class="modal-option-title">Corrigir meu número</div>
+          <div class="modal-option-sub">Editar cadastro</div>
+        </div>
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
+      </div>
+
+      <div class="modal-info">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        <p>Usuários TIM podem ter atraso de até 3 minutos. Se o problema persistir, entre em contato com o suporte.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<script src="script.js"></script>
+</body>
+</html>
